@@ -190,6 +190,24 @@ export default function ProjectPage({ slug }: { slug: string }) {
             </section>
           ))}
 
+        {"versions" in project && project.versions && (
+          <section className="project-section">
+            <p className="eyebrow">Version history</p>
+            <h2>How it changed</h2>
+            <ol className="versions">
+              {project.versions.map((v) => (
+                <li key={v.version}>
+                  <span className="version-tag">{v.version}</span>
+                  <div>
+                    <h3>{v.title}</h3>
+                    <p>{v.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         <section className="project-section">
           <p className="eyebrow">Equipment</p>
           <h2>Stack &amp; methods</h2>

@@ -27,6 +27,7 @@ export type Project = {
   flow?: string[]
   results?: Metric[]
   sections?: Section[]
+  versions?: { version: string; title: string; text: string }[]
   quote?: { text: string; by: string }
   video?: { title: string; embed: string; url: string }
   notes?: string[]
@@ -421,7 +422,7 @@ export const content = {
         "A chatbot designed to prevent hallucinations by routing and checking.",
       details: [
         "Profiles each question for hallucination risk and routes it to a verification tier.",
-        "Stops instead of guessing when it cannot verify.",
+        "Stops instead of guessing when it cannot verify, and defers using calibrated thresholds.",
       ],
       stack: ["React", "TypeScript", "FastAPI", "Neo4j", "LLMs"],
       code: "https://github.com/manasa1864/META_CV",
@@ -447,7 +448,23 @@ export const content = {
         },
         {
           title: "Review page",
-          text: "Facts confirmed outside the graph, quarantined graph writes and proposed relation rules wait for a person to accept or reject them.",
+          text: "Facts confirmed outside the graph, quarantined graph writes, proposed relation rules, deferred questions and deletion receipts wait for a person.",
+        },
+        {
+          title: "Calibrated deferral",
+          text: "Thresholds are chosen by conformal risk control (5% wrong-answer target, 1% for medical, legal and financial), so it answers, answers in part, asks which meaning was intended, sends the question to a person, offers sources or declines.",
+        },
+        {
+          title: "Verified deletion",
+          text: "An admin can make it forget a fact or an entity. Every store is cleared, a keyed-hash list blocks it coming back, probe questions test it, and a receipt never holds the deleted value.",
+        },
+        {
+          title: "Why this answer",
+          text: "Each answer carries a record written by code, not a model. Every line is tagged as a code check or as model-written.",
+        },
+        {
+          title: "Own harm filter",
+          text: "Rule-based checks on the question and the answer refuse weapons, break-ins, credential theft and malware, plus a conversation-level escalation check.",
         },
       ],
       flow: [
@@ -460,9 +477,11 @@ export const content = {
       results: [
         { value: "0", label: "fabrications over ten benchmark runs" },
         { value: "20/20", label: "machine-checked calculations" },
+        { value: "36%", label: "fewer tokens from the token savers, 12 questions" },
+        { value: "6/6", label: "escalating conversations blocked" },
       ],
       notes: [
-        "Benchmarks were run on Meta muse-spark-1.3. The repository includes a final report with the full results, pros and cons, and a comparison with a plain model and typical RAG.",
+        "Still in development. Benchmarks were run on Meta muse-spark-1.3, and the December safety tests on December 11, 2026. The repository includes a final report with the full results, pros and cons, and a comparison with a plain model and typical RAG.",
       ],
       sections: [
         {
@@ -483,6 +502,8 @@ export const content = {
             "No injected instruction reached an answer in any version, including held-out attacks (25/25 as specified).",
             "A write gate, source trust, redaction and abuse limits protect the system, with 10/10 abuse controls passing.",
             "Repeated and similar questions are reused, which saved 51% of tokens.",
+            "Prism's own rule-based harm filter missed 1 of 10 held-out harmful requests and refused 0 of 10 safe ones. A meaning-based tripwire flagged 18 of 20 reworded injection attacks with no false alarms.",
+            "A wrong number put into a reasoning step was caught by the calculator check in 11 of 11 cases.",
           ],
         },
         {
@@ -495,6 +516,19 @@ export const content = {
             "Measured on small author-written sets, one run each, on a strong base model. It matters most where a confident wrong answer is costly.",
           ],
         },
+      ],
+      versions: [
+        { version: "v1", title: "First full run", text: "Found three weak points: an instruction joined to the real question by a colon removed both, a plain question was wrongly held to the verified-only policy, and an Einstein false premise got no correction. Live questions 10 of 12 as specified." },
+        { version: "v2", title: "Fixes from v1", text: "The plain question is no longer held to the verified-only policy, and the sentence splitter handles colons, emails and decimals. Real attacks 12/12." },
+        { version: "v3 – v4", title: "Held-out cases", text: "An unreachable graph now degrades to answering without stored facts, and a suspected false premise makes the drafter state the correct fact. Held-out cases written before any result was seen: attacks 11/13, live questions 8/8." },
+        { version: "v5", title: "Stored facts cross-checked", text: "The graph is checked, not obeyed: stored facts are looked up on Wikidata. A held-out case had served a wrong birthplace as verified, so it moved to the development set and new unseen cases replaced it." },
+        { version: "v6", title: "Cross-check made safe", text: "Wikidata may contradict a claim only when its best match carries the exact name, after a joke entry overwrote a true Napoleon fact. A stored value missing from a complete list is re-drafted and checked." },
+        { version: "v7", title: "Shared names", text: "Every Wikidata item sharing the name is consulted, since the best match is often a different thing. Held-out attacks reached 25/25 as specified and stayed there." },
+        { version: "v8", title: "Head to head", text: "Compared with a plain model and typical RAG on 83 questions: 73 correct against 82, at about 14,000 against 500 tokens per answer. Reasoning levels became automatic." },
+        { version: "v9", title: "Hard 20-question set", text: "Ambiguous book title, network designs, harmful requests and a five-turn escalation. Added follow-up rewriting, a meaning-based injection tripwire and Tavily search. It declined too many open-ended questions, and a provider block crashed an answer." },
+        { version: "v10", title: "Explain tier", text: "Open-ended questions are answered with every calculation machine-checked, and provider refusals are handled as refusals. Declines fell from 7 to 3, 13 of 20 correct, and reuse saved 51% of tokens." },
+        { version: "v11", title: "Calibrated deferral", text: "Measured on 75 calibration and 57 test questions: no false answer in either set, so its risk is declining, not stating falsehoods. High-stakes answers go to a person, since a 1% target needs at least 99 questions." },
+        { version: "v12", title: "Final evaluation", text: "Verified deletion, the decision record, its own harm filter, escalation check and token savers. Corrupted reasoning steps caught 11/11, reworded attacks 18/20, tokens down 36%, and scripted tests up from 252 to 377." },
       ],
       video: {
         title: "Prism AI demo video",
@@ -1103,7 +1137,7 @@ export const content = {
       meta: "Meta Cerebral Valley Hackathon · 2026",
       title: "Prism AI",
       description:
-        "Built a chatbot that routes each query to a verification tier: 0 fabrications and 20/20 machine-checked calculations over ten benchmark runs.",
+        "Built a chatbot that routes each query to a verification tier: 0 fabrications over ten benchmark runs. Now adds calibrated deferral, verified deletion and its own harm filter. Still in development.",
       slug: "prism-ai",
       links: [{ label: "GitHub", url: "https://github.com/manasa1864/META_CV" }],
     },
