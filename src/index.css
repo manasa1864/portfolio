@@ -108,3 +108,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,svg,video,iframe{ma
 /* Version history */
 .versions{margin:0;padding:0;border-top:1px solid;list-style:none}.versions li{display:grid;grid-template-columns:96px 1fr;gap:20px;border-bottom:1px solid var(--line);padding:20px 0}.version-tag{align-self:start;justify-self:start;border:1px solid var(--red);color:var(--red);padding:5px 9px 3px;font:12px var(--type);white-space:nowrap}.versions h3{margin:0 0 6px;font:18px/1.25 var(--type);text-transform:uppercase}.versions p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:650px){.versions li{grid-template-columns:1fr;gap:10px}}
+
+/* Intel reports and training record: stop overflow on tablet and phone */
+.intel-layout>*,.timeline,.timeline>article>div{min-width:0}
+.timeline>article{grid-template-columns:48px minmax(0,1fr)}
+.timeline article div>div{flex-wrap:wrap;gap:4px 18px}
+.timeline article div>div a{min-height:40px}
+.timeline h3{overflow-wrap:anywhere;font-size:21px}
+.timeline article div>p{overflow-wrap:anywhere}
+.education article strong,.education article p{overflow-wrap:anywhere}
+@media(max-width:900px){
+  .intel-layout{grid-template-columns:minmax(0,1fr);gap:40px}
+  .education{position:static;width:100%}
+  .education>article{display:grid;grid-template-columns:130px minmax(0,1fr);column-gap:16px}
+  .education article span{grid-row:span 2;margin:0}
+  .education article strong,.education article p{grid-column:2}
+  .stamp.small{margin-top:24px}
+}
+@media(max-width:650px){
+  .timeline>article{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:22px 0}
+  .timeline>article>span{width:30px;height:30px;font-size:10px}
+  .timeline h3{font-size:19px}
+  .timeline article div>div{flex-direction:column;align-items:flex-start;gap:0}
+  .education>article{grid-template-columns:1fr}
+  .education article span{grid-row:auto;margin-bottom:6px}
+  .education article strong,.education article p{grid-column:1}
+}
