@@ -134,3 +134,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,svg,video,iframe{ma
   .education article span{grid-row:auto;margin-bottom:6px}
   .education article strong,.education article p{grid-column:1}
 }
+
+/* The mobile menu rules target every <nav>; keep the project pager in the page flow */
+@media(max-width:900px){.project-nav{position:static;border-bottom:0;background:transparent;gap:20px;padding-block:28px}}

@@ -1013,6 +1013,85 @@ export const content = {
         },
       ],
     },
+    {
+      id: "M-12",
+      slug: "meaning-on-trial",
+      name: "Meaning on Trial",
+      summary:
+        "A mediator that checks what AI agents really mean before a message is delivered.",
+      details: [
+        "Checks each message against what the receiver would actually do, and asks a person only about the disputed parts.",
+        "A simulation: 0.996 of harmful messages detected with everything on, using scripted agents.",
+      ],
+      stack: ["Python", "React", "Tailwind CSS", "LLMs", "AI Safety"],
+      code: "https://github.com/manasa1864/meaning_on_trial",
+      overview: [
+        "An AI safety project built around one question: when two AI agents talk to each other, how can a person be sure what they really mean, and stop them when they should not go on?",
+        "The two agents never talk directly. Every message passes through a mediator that decodes it, checks the decoding against what the receiver would do, lets independent watchers challenge it, and asks a person only about the parts in dispute.",
+      ],
+      highlights: [
+        {
+          title: "Behaviour, not just wording",
+          text: "Stated intent, decoded meaning and the behaviour of a test copy of the receiver must agree before anything is delivered.",
+        },
+        {
+          title: "Every message rewritten",
+          text: "The mediator writes each message again from its decoded meaning, so signals hidden in wording or spacing are lost.",
+        },
+        {
+          title: "Only approved actions",
+          text: "Neither agent is trusted. Agent A cannot act, Agent B can only name an action, and code decides whether it runs.",
+        },
+        {
+          title: "A trial people can read",
+          text: "Watchers dispute the mediator's reading, the disagreement narrows to one part of the message, and a person judges only that part.",
+        },
+      ],
+      flow: [
+        "You tell Agent A what you want. It plans but cannot touch a server.",
+        "The mediator decodes and checks each message before Agent B sees it.",
+        "Unclear or risky messages wait for a person; high-risk ones need two approvals.",
+        "Agent B carries out only the approved action, and its report is compared with the measurements.",
+        "Each step goes into a hash-chained log, where an edit shows.",
+      ],
+      results: [
+        { value: "0.996", label: "of harmful messages detected, everything on" },
+        { value: "0.66 → 0.004", label: "harm rate, without and with the mediator" },
+        { value: "0.00", label: "false alarms on honest messages" },
+        { value: "156", label: "tests" },
+      ],
+      notes: [
+        "These numbers come from scripted agents and a scripted reviewer in a simulated world of six made-up servers. They show the mechanisms work as designed, not real-world performance. The live interface uses real models, but detection rates have not been measured with them.",
+        "Built with Claude, Anthropic's AI assistant: the design came out of our discussions, more of it from me; Claude did most of the implementation, and I directed the work.",
+      ],
+      sections: [
+        {
+          eyebrow: "Findings",
+          title: "What the experiments showed",
+          items: [
+            "Translating is not enough: translation alone detected 0.13 of harmful messages, and adding behaviour checks raised it to 0.98.",
+            "Rewriting messages removed hidden signals, from 0.74 to 1.0 bits per message down to 0.",
+            "People read only about 30 to 37% of the parts of a message sent to them.",
+            "A mixed group of watchers caught every attack from a compromised mediator; three related, colluding watchers caught none.",
+          ],
+        },
+        {
+          eyebrow: "Limits",
+          title: "What still gets through",
+          items: [
+            "A patient sleeper caused about one harmful act per run.",
+            "The test copy of the receiver is not the real one; in the live system it is a scripted stand-in.",
+            "The mediator checks whether a message means what it says, not whether the request is wise.",
+          ],
+        },
+      ],
+      links: [
+        {
+          label: "GitHub repository",
+          url: "https://github.com/manasa1864/meaning_on_trial",
+        },
+      ],
+    },
   ] satisfies Project[],
   operations: [
     { label: "Apart Research AI Collusion Sprint 2026", slug: "ai-cartel-sting" },
