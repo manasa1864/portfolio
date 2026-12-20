@@ -3,7 +3,7 @@ import { content, type Project } from "./content"
 import ProjectPage from "./ProjectPage"
 import { ExternalLink, projectHref, useProjectRoute } from "./ui"
 
-const sections = ["profile", "missions", "skills", "intel", "contact"] as const
+const sections = ["profile", "missions", "hackathons", "skills", "experience", "education", "contact"] as const
 
 function Stamp({ small = false }: { small?: boolean }) {
   return (
@@ -420,28 +420,57 @@ function Portfolio({ reseal }: { reseal: () => void }) {
               <ProjectCard project={project} key={project.name} />
             ))}
           </div>
-          <div className="field-ops">
-            <p className="eyebrow">Field operations · Hackathons</p>
-            {content.operations.map((x) => (
-              <a key={x.label} href={projectHref(x.slug)}>
-                {x.label}
-              </a>
+        </section>
+        <section id="hackathons" className="content-section">
+          <SectionHeader
+            number="03"
+            label="Hackathons"
+            title="Field operations"
+            subtitle="What I entered, what I built and what it showed"
+          />
+          <div className="hackathons">
+            {content.hackathons.map((h) => (
+              <article className="hack-card" key={h.event}>
+                <p className="eyebrow">{h.event}</p>
+                <h3>{h.project}</h3>
+                {h.status && <span className="dev-tag">{h.status}</span>}
+                <p className="hack-built">{h.built}</p>
+                <p className="hack-result">
+                  <strong>Result</strong>
+                  {h.result}
+                </p>
+                <div className="chips">
+                  {h.stack.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+                <div className="hack-links">
+                  <a className="external" href={projectHref(h.slug)}>
+                    Read the briefing →
+                  </a>
+                  {h.links.map((link) => (
+                    <ExternalLink href={link.url} key={link.label}>
+                      {link.label}
+                    </ExternalLink>
+                  ))}
+                </div>
+              </article>
             ))}
           </div>
         </section>
         <section id="skills" className="content-section">
           <SectionHeader
-            number="03"
+            number="04"
             label="Skills inventory"
             title="Technical toolkit"
-            subtitle="Languages, frameworks and methods used in the field"
+            subtitle="Languages, frameworks and methods used across my projects"
           />
           <div className="skills">
-            {Object.entries(content.skills).map(([group, items]) => (
-              <div key={group}>
-                <h3>{group}</h3>
+            {content.skills.map((g) => (
+              <div key={g.group}>
+                <h3>{g.group}</h3>
                 <div className="chips large">
-                  {items.map((item) => (
+                  {g.items.map((item) => (
                     <span key={item}>{item}</span>
                   ))}
                 </div>
@@ -449,57 +478,75 @@ function Portfolio({ reseal }: { reseal: () => void }) {
             ))}
           </div>
         </section>
-        <section id="intel" className="content-section">
+        <section id="experience" className="content-section">
           <SectionHeader
-            number="04"
-            label="Intel reports"
-            title="Research & achievements"
-            subtitle="Evidence gathered through research, building and collaboration"
+            number="05"
+            label="Service record"
+            title="Experience"
+            subtitle="Fellowships and communities I have worked with"
           />
-          <div className="intel-layout">
-            <div className="timeline">
-              {content.achievements.map((item, i) => (
-                <article key={item.title}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p>{item.meta}</p>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    {(item.slug || item.links) && (
-                      <div>
-                        {item.slug && (
-                          <a className="external" href={projectHref(item.slug)}>
-                            Read the briefing →
+          <div className="experience">
+            {content.experience.map((e) => (
+              <article key={e.role + e.org}>
+                <div className="exp-when">
+                  <span>{e.dates}</span>
+                </div>
+                <div className="exp-body">
+                  <h3>{e.role}</h3>
+                  <p className="exp-org">
+                    {e.org}
+                    {e.kind ? ` · ${e.kind}` : ""} · {e.location}
+                  </p>
+                  {e.summary && <p className="exp-summary">{e.summary}</p>}
+                  {e.tags && (
+                    <div className="chips exp-tags">
+                      {e.tags.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                  {e.documents && (
+                    <ul className="documents exp-docs">
+                      {e.documents.map((d) => (
+                        <li key={d.label}>
+                          <a href={d.url} target="_blank" rel="noreferrer">
+                            <span>PDF</span>
+                            {d.label}
                           </a>
-                        )}
-                        {item.links?.map((link) => (
-                          <ExternalLink href={link.url} key={link.label}>
-                            {link.label}
-                          </ExternalLink>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-            <aside className="education">
-              <p className="eyebrow">Training record</p>
-              <h3>Education</h3>
-              {content.education.map((item) => (
-                <article key={item.degree}>
-                  <span>{item.years}</span>
-                  <strong>{item.degree}</strong>
-                  <p>{item.school}</p>
-                </article>
-              ))}
-              <Stamp small />
-            </aside>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.slug && (
+                    <a className="external" href={projectHref(e.slug)}>
+                      Read the briefing →
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="education" className="content-section">
+          <SectionHeader
+            number="06"
+            label="Training record"
+            title="Education"
+            subtitle="Where I have studied"
+          />
+          <div className="training">
+            {content.education.map((item) => (
+              <article key={item.degree}>
+                <span>{item.years}</span>
+                <strong>{item.degree}</strong>
+                <p>{item.school}</p>
+              </article>
+            ))}
           </div>
         </section>
         <section id="contact" className="content-section">
           <SectionHeader
-            number="05"
+            number="07"
             label="Establish contact"
             title="Start a conversation"
             subtitle="Research, engineering and collaboration enquiries are welcome"

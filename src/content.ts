@@ -34,20 +34,39 @@ export type Project = {
   documents?: Link[]
   links?: Link[]
 }
-type Achievement = {
-  meta: string
-  title: string
-  description: string
+
+type Hackathon = {
+  event: string
+  project: string
+  slug: string
+  built: string
+  result: string
+  stack: string[]
+  status?: string
+  links: Link[]
+}
+
+type Experience = {
+  role: string
+  org: string
+  kind?: string
+  dates: string
+  location: string
+  current?: boolean
+  summary?: string
+  tags?: string[]
   slug?: string
-  links?: readonly Link[]
+  documents?: Link[]
 }
 
 export const content = {
   navigation: [
     { id: "profile", label: "Profile" },
     { id: "missions", label: "Missions" },
+    { id: "hackathons", label: "Field operations" },
     { id: "skills", label: "Skills" },
-    { id: "intel", label: "Intel" },
+    { id: "experience", label: "Service record" },
+    { id: "education", label: "Education" },
     { id: "contact", label: "Contact" },
   ],
   profile: {
@@ -1095,166 +1114,226 @@ export const content = {
       ],
     },
   ] satisfies Project[],
-  operations: [
-    { label: "Apart Research AI Collusion Sprint 2026", slug: "ai-cartel-sting" },
-    { label: "Secret Loyalties Hackathon 2026", slug: "secret-loyalties" },
+  hackathons: [
     {
-      label: "Lexsi AI Safety & Alignment Hackathon 2026",
-      slug: "minimal-by-training",
+      event: "Meta Cerebral Valley Hackathon 2026",
+      project: "Prism AI",
+      slug: "prism-ai",
+      built:
+        "A safety-focused chatbot that profiles each question for hallucination risk, routes it to a verification tier, and declines when it cannot verify. It defends against prompt injection and data poisoning, and has since grown into a project of its own.",
+      result: "0 fabrications over ten runs on Meta muse-spark-1.3; 25/25 held-out attacks handled as specified",
+      stack: ["React", "FastAPI", "Neo4j", "LLMs"],
+      status: "Still in development",
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/META_CV" }],
     },
-    { label: "Meta Cerebral Valley Hackathon 2026", slug: "prism-ai" },
-    { label: "Vibeathon 2026", slug: "maison" },
-    { label: "PayPal Hackathon", slug: "milestonepay" },
-    { label: "Global Fusion · AI + EdTech", slug: "why-engine" },
-  ],
-  skills: {
-    Languages: ["Python", "C++", "JavaScript", "TypeScript"],
-    "AI & Machine Learning": [
-      "Regression & Cross-Validation",
-      "Computer Vision",
-      "OCR",
-      "NLP",
-      "LLM Evaluation",
-      "Multi-Agent Systems",
-      "LoRA Fine-tuning",
-      "AI Safety Research",
-    ],
-    "Frameworks & Web": [
-      "React",
-      "Node.js",
-      "FastAPI",
-      "Flask",
-      "OpenCV",
-      "Whisper",
-      "Judge0",
-      "Tailwind CSS",
-      "REST APIs",
-    ],
-    "Databases & Tools": [
-      "PostgreSQL",
-      "MongoDB",
-      "MariaDB",
-      "Supabase",
-      "Neo4j",
-      "Git/GitHub",
-      "GitHub Actions",
-      "Linux/WSL",
-    ],
-    Coursework: [
-      "Data Structures & Algorithms",
-      "Computer Networks",
-      "Compiler Construction",
-      "Image Processing",
-    ],
-  },
-  achievements: [
     {
-      meta: "Hash Engineering Fellowship · 2026",
-      title: "Applied AI & Data, Cohort 1",
-      description:
-        "Named Outstanding Applied AI & Data Fellow, with two certificates and two recommendation letters. Compared regression models, flagged out-of-distribution inputs, and peer-reviewed a classifier, catching train/test duplicate overlap.",
+      event: "Apart Research · AI Collusion Research Sprint 2026",
+      project: "AI Cartel Sting",
+      slug: "ai-cartel-sting",
+      built:
+        "Independently authored a multi-agent AI safety study of LLM supplier cartels. I built an undercover mole, a leniency offer and a message monitor, then ran 80 games on two open-weight models.",
+      result: "Cartels formed in 20/20 games; leniency triggered a report in 18/20",
+      stack: ["Python", "Multi-agent systems", "Statistics"],
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/apart_collusion" }],
+    },
+    {
+      event: "Apart Research · Secret Loyalties Hackathon 2026",
+      project: "Secret Loyalties",
+      slug: "secret-loyalties",
+      built:
+        "An AI safety paper on whether a hidden loyalty in one model spreads to a clean downstream model in a multi-agent pipeline, tested with 432 controlled experiments, a matched control and a neutral judge from a third model family.",
+      result: "+38-point contagion effect (69% vs 31% baseline, p < 10⁻¹⁴)",
+      stack: ["Python", "LLM evaluation", "Statistics"],
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/secret-loyalties" }],
+    },
+    {
+      event: "Lexsi AI Safety & Alignment Hackathon 2026 · Track 3: Agentic Fine-tuning",
+      project: "Minimal by Training",
+      slug: "minimal-by-training",
+      built:
+        "Fine-tuned Tiny Aya Global (3.35B) with LoRA on 600 minimal tool-call demonstrations, so an agent sends only the data each tool needs instead of the whole user profile.",
+      result: "Personal-data leaks cut from 24.5% to 3.0%; clean success up from 67.0% to 90.5%",
+      stack: ["Python", "LoRA", "Fine-tuning"],
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/data-minimizing-agent" }],
+    },
+    {
+      event: "Global Fusion · AI + EdTech Hackathon",
+      project: "WHY Engine",
+      slug: "why-engine",
+      built:
+        "An AI coding coach that runs a learner's code in nine languages and explains the thinking mistake behind an error, not just the error. A 15-step analysis pipeline feeds a per-user cognitive profile.",
+      result: "9 languages, a 15-step pipeline and a 4-model LLM fallback chain",
+      stack: ["React", "Node.js", "Judge0", "Supabase", "Groq"],
+      status: "Still in development",
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/why-engine" }],
+    },
+    {
+      event: "PayPal Hackathon",
+      project: "MilestonePay",
+      slug: "milestonepay",
+      built:
+        "A web app that pays freelancers one verified milestone at a time. The client's budget is held on PayPal and released only when GitHub checks against the milestone's acceptance criteria pass and the client approves.",
+      result: "13 database tables with row-level security; 4 automatic criterion types",
+      stack: ["React", "TypeScript", "Supabase", "PayPal", "GitHub API"],
+      links: [{ label: "GitHub", url: "https://github.com/manasa1864/MilestonePay" }],
+    },
+    {
+      event: "Vibeathon 2026",
+      project: "Maison",
+      slug: "maison",
+      built:
+        "A live-synced restaurant system: a guest app and a staff dashboard sharing one Supabase database, so an order accepted in the kitchen moves the guest's tracking timeline in real time. We were a team of three, and my part was the backend.",
+      result: "Team of three; I owned the backend",
+      stack: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
+      links: [{ label: "GitHub", url: "https://github.com/ishita-punjani/MAISON" }],
+    },
+  ] as Hackathon[],
+  skills: [
+    {
+      group: "Languages",
+      items: ["Python", "TypeScript", "JavaScript", "C++"],
+    },
+    {
+      group: "AI safety & evaluation",
+      items: [
+        "LLM evaluation",
+        "Red-teaming",
+        "Prompt-injection defence",
+        "Hallucination verification",
+        "Calibrated deferral",
+        "Behavioural verification",
+        "Multi-agent systems",
+        "Matched controls & ablations",
+        "Statistical testing",
+      ],
+    },
+    {
+      group: "Machine learning",
+      items: [
+        "LoRA fine-tuning",
+        "PyTorch",
+        "Regression & cross-validation",
+        "Error analysis",
+        "Out-of-distribution checks",
+        "Train/test leakage checks",
+        "pandas",
+        "SciPy",
+      ],
+    },
+    {
+      group: "LLM applications",
+      items: [
+        "Groq",
+        "Gemini",
+        "Claude API",
+        "Meta Model API",
+        "Tool-calling agents",
+        "LLM fallback chains",
+        "Rules-first, LLM-second design",
+      ],
+    },
+    {
+      group: "Vision & audio",
+      items: ["OpenCV", "OCR", "Whisper", "Slide detection", "PDF generation"],
+    },
+    {
+      group: "Frontend",
+      items: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Live-synced interfaces",
+        "Responsive design",
+      ],
+    },
+    {
+      group: "Backend & APIs",
+      items: [
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "REST APIs",
+        "GitHub & GitLab APIs",
+        "PayPal authorizations",
+        "Judge0 sandboxed execution",
+      ],
+    },
+    {
+      group: "Data & storage",
+      items: [
+        "PostgreSQL",
+        "Supabase",
+        "Row-level security",
+        "Neo4j",
+        "SQLite",
+        "MongoDB",
+        "MariaDB",
+        "Wikidata",
+      ],
+    },
+    {
+      group: "Security & reliability",
+      items: [
+        "Hash-chained audit logs",
+        "Role-based access",
+        "Encrypted channels",
+        "Rate limiting & abuse controls",
+        "Fail-closed design",
+        "Deterministic rule engines",
+      ],
+    },
+    {
+      group: "Tools & delivery",
+      items: [
+        "Git & GitHub",
+        "GitHub Actions",
+        "CI/CD",
+        "Docker",
+        "Vercel",
+        "Linux / WSL",
+      ],
+    },
+  ],
+  experience: [
+    {
+      role: "Open Science Community Member",
+      org: "Cohere",
+      dates: "Sep 2026 – Present",
+      location: "Remote",
+      current: true,
+      summary:
+        "A member of Cohere's open science community, where I follow the sub-field groups that match my interests: ML agents, AI safety, multimodal ML, etc. I take part in the community meetups and discussions, and the conversations with other researchers, the shared learning and the resources have been very helpful for my own work.",
+      tags: ["ML agents", "AI safety", "Multimodal ML", "Community meetups"],
+    },
+    {
+      role: "Applied AI and Data Fellow",
+      org: "Hash",
+      kind: "Apprenticeship",
+      dates: "Aug 2026 – Oct 2026 · 3 mos",
+      location: "Remote",
+      summary:
+        "Selected for Cohort 01 of the Hash Engineering Fellowship in the Applied AI & Data track, and named Outstanding Applied AI & Data Fellow. I built the Building Energy Estimate Review, comparing regression models, analysing their errors and flagging inputs the data does not cover. I also peer-reviewed a classifier and caught train/test duplicate overlap.",
       slug: "building-energy-review",
-      links: [
+      documents: [
         {
-          label: "Completion certificate",
+          label: "Certificate of Completion",
           url: `${base}documents/hash/certificate-of-completion.pdf`,
         },
         {
-          label: "Distinction certificate",
+          label: "Certificate of Distinction",
           url: `${base}documents/hash/certificate-of-distinction.pdf`,
         },
         {
-          label: "Recommendation letter",
+          label: "Letter of Recommendation",
           url: `${base}documents/hash/letter-of-recommendation.pdf`,
         },
         {
-          label: "Outstanding Fellow letter",
+          label: "Outstanding Fellow Recommendation",
           url: `${base}documents/hash/outstanding-fellow-recommendation.pdf`,
         },
       ],
     },
-    {
-      meta: "Apart Research · 2026",
-      title: "AI Collusion Research Sprint",
-      description:
-        "Independently authored a multi-agent AI safety study of LLM supplier cartels across 80 games. Cartels formed in 20 of 20.",
-      slug: "ai-cartel-sting",
-      links: [
-        {
-          label: "Report (PDF)",
-          url: "https://github.com/manasa1864/apart_collusion/blob/HEAD/Omert%60a_Collusion_Apart.pdf",
-        },
-        { label: "GitHub", url: "https://github.com/manasa1864/apart_collusion" },
-      ],
-    },
-    {
-      meta: "AParT Research · 2026",
-      title: "Secret Loyalties Hackathon",
-      description:
-        "Authored an AI safety paper on hidden loyalty propagation in multi-agent LLM pipelines, backed by 432 controlled experiments.",
-      slug: "secret-loyalties",
-      links: [
-        {
-          label: "Paper (PDF)",
-          url: "https://github.com/manasa1864/secret-loyalties/blob/HEAD/secret_loyalties_apart.pdf",
-        },
-        { label: "GitHub", url: "https://github.com/manasa1864/secret-loyalties" },
-      ],
-    },
-    {
-      meta: "Lexsi AI Safety & Alignment Hackathon · 2026",
-      title: "Track 3: Agentic Fine-tuning",
-      description:
-        "Fine-tuned Tiny Aya Global (3.35B, LoRA) on 600 minimal tool-call demos, cutting personal-data leaks from 24.5% to 3.0%.",
-      slug: "minimal-by-training",
-      links: [
-        {
-          label: "GitHub",
-          url: "https://github.com/manasa1864/data-minimizing-agent",
-        },
-      ],
-    },
-    {
-      meta: "Meta Cerebral Valley Hackathon · 2026",
-      title: "Prism AI",
-      description:
-        "Built a chatbot that routes each query to a verification tier: 0 fabrications over ten benchmark runs. Now adds calibrated deferral, verified deletion and its own harm filter. Still in development.",
-      slug: "prism-ai",
-      links: [{ label: "GitHub", url: "https://github.com/manasa1864/META_CV" }],
-    },
-    {
-      meta: "Vibeathon · 2026",
-      title: "Maison",
-      description:
-        "Built a live-synced restaurant guest app and staff dashboard with a team of three; my part was the backend.",
-      slug: "maison",
-      links: [
-        { label: "GitHub", url: "https://github.com/ishita-punjani/MAISON" },
-      ],
-    },
-    {
-      meta: "PayPal Hackathon",
-      title: "MilestonePay",
-      description:
-        "Built an app that holds a project's budget on PayPal and releases it milestone by milestone once GitHub checks pass.",
-      slug: "milestonepay",
-      links: [
-        { label: "GitHub", url: "https://github.com/manasa1864/MilestonePay" },
-      ],
-    },
-    {
-      meta: "Kaggle · Version 1",
-      title: "Instruction Conflict Resolution",
-      description:
-        "Released an ICR DPO dataset for LLM alignment and preference optimization.",
-    },
-    {
-      meta: "Forage · Completed",
-      title: "Software Engineering Virtual Experiences",
-      description:
-        "Completed programs from JPMorgan Chase and Commonwealth Bank.",
-    },
-  ] satisfies Achievement[],
+  ] as Experience[],
   education: [
     {
       years: "2024–Present",
@@ -1267,7 +1346,7 @@ export const content = {
       school: "PACE Junior Science College, Mumbai",
     },
     {
-      years: "2012–2022",
+      years: "2011–2022",
       degree: "SSC",
       school: "Smt. Lilavatibai Podar High School, Mumbai",
     },
