@@ -151,38 +151,6 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
-function Photo() {
-  const [failed, setFailed] = useState(false)
-  return (
-    <div className="photo">
-      <span className="paperclip" aria-hidden="true" />
-      <div className="photo-image">
-        {!failed ? (
-          <img
-            src={`${import.meta.env.BASE_URL}photo.jpeg`}
-            alt="Portrait of Manasa Gopisetty"
-            onError={() => setFailed(true)}
-          />
-        ) : (
-          <div
-            className="photo-placeholder"
-            role="img"
-            aria-label="Portrait placeholder for Manasa Gopisetty"
-          >
-            <i />
-            <b />
-            <small>PHOTO PENDING</small>
-          </div>
-        )}
-      </div>
-      <div className="photo-caption">
-        <strong>Subject photo</strong>
-        <span>CASE 001 · ID/MG-06</span>
-      </div>
-    </div>
-  )
-}
-
 function Header({
   active,
   progress,
@@ -382,7 +350,6 @@ function Portfolio({ reseal }: { reseal: () => void }) {
               {content.profile.status}
             </div>
           </div>
-          <Photo />
           <div className="scroll-cue" aria-hidden="true">
             SCROLL TO DECLASSIFY <i />
           </div>
@@ -495,7 +462,8 @@ function Portfolio({ reseal }: { reseal: () => void }) {
                   <h3>{e.role}</h3>
                   <p className="exp-org">
                     {e.org}
-                    {e.kind ? ` · ${e.kind}` : ""} · {e.location}
+                    {e.kind ? ` · ${e.kind}` : ""}
+                    {e.location ? ` · ${e.location}` : ""}
                   </p>
                   {e.summary && <p className="exp-summary">{e.summary}</p>}
                   {e.tags && (

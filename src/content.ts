@@ -51,7 +51,7 @@ type Experience = {
   org: string
   kind?: string
   dates: string
-  location: string
+  location?: string
   current?: boolean
   summary?: string
   tags?: string[]
@@ -1308,9 +1308,8 @@ export const content = {
     {
       role: "Applied AI and Data Fellow",
       org: "Hash",
-      kind: "Apprenticeship",
+      kind: "Fellowship",
       dates: "Aug 2026 – Oct 2026 · 3 mos",
-      location: "Remote",
       summary:
         "Selected for Cohort 01 of the Hash Engineering Fellowship in the Applied AI & Data track, and named Outstanding Applied AI & Data Fellow. I built the Building Energy Estimate Review, comparing regression models, analysing their errors and flagging inputs the data does not cover. I also peer-reviewed a classifier and caught train/test duplicate overlap.",
       slug: "building-energy-review",
